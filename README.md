@@ -1,4 +1,5 @@
-# horilover-niri-dots
+# horilover-niri-dots | version 1.0 | Update coming soon
+# !!This is the first version, so there might be bugs!!
 <img width="2560" height="44" alt="Screenshot from 2026-12-15 19-01-56" src="https://github.com/user-attachments/assets/fcee375b-bb11-41d2-a98b-308d2dd70f76" />
 <img width="367" height="92" alt="Screenshot from 2026-12-15 19-01-50" src="https://github.com/user-attachments/assets/7e14056e-3332-4541-b3c3-33729c80bbbd" />
 <img width="350" height="390" alt="Screenshot from 2026-12-15 19-01-46" src="https://github.com/user-attachments/assets/dbcbe6a2-957c-4bb4-b975-1bbd03f6995a" />

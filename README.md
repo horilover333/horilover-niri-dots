@@ -18,11 +18,13 @@ cd horilover-niri-dots
 ./install.sh
 ```
 
-*(Or via HTTPS: `git clone https://github.com`)*
+*(Or via HTTPS: `git clone https://github.com/horilover333/horilover-niri-dots.git`)*
 
 ## Keybinds
-- `Mod + Return` — Kitty terminal
-- `Mod + D` — Fuzzel launcher
-- `Mod + L` — Lock screen
-- `Mod + Q` — Close window
+- `Super + Enter` — Kitty terminal
+- `Super + Space` — Fuzzel app launcher
+- `Super + V` — Clipboard history
+- `Super + Shift + W` — Wallpaper picker
+- `Super + L` — Lock screen
+- `Super + Q` — Close window
 - `Print` — Area screenshot

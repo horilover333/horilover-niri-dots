@@ -1,6 +1,14 @@
 # horilover-niri-dots
+<img width="2560" height="44" alt="Screenshot from 2026-12-15 19-01-56" src="https://github.com/user-attachments/assets/fcee375b-bb11-41d2-a98b-308d2dd70f76" />
+<img width="367" height="92" alt="Screenshot from 2026-12-15 19-01-50" src="https://github.com/user-attachments/assets/7e14056e-3332-4541-b3c3-33729c80bbbd" />
+<img width="350" height="390" alt="Screenshot from 2026-12-15 19-01-46" src="https://github.com/user-attachments/assets/dbcbe6a2-957c-4bb4-b975-1bbd03f6995a" />
+<img width="350" height="390" alt="Screenshot from 2026-12-15 19-01-39" src="https://github.com/user-attachments/assets/b3ced430-9d84-4455-9c88-ef7cb6e517ab" />
+<img width="562" height="371" alt="Screenshot from 2026-12-15 19-01-30" src="https://github.com/user-attachments/assets/83b57e0e-1e66-4a6e-bd09-2e3f6d5606cd" />
+<img width="2559" height="1438" alt="Screenshot from 2026-12-15 18-57-19" src="https://github.com/user-attachments/assets/ddb96082-bf17-425e-930a-83c5b74a4b29" />
+<img width="2559" height="1438" alt="Screenshot from 2026-12-15 18-57-05" src="https://github.com/user-attachments/assets/247de71f-6d51-4255-ac8d-23252bb08b43" />
 
-Personal Niri Wayland setup on CachyOS with Material 3 dynamic colors, Quickshell widgets, and custom Hyprlock clock styles.
+
+Personal Niri Wayland setup on CachyOS with Material 3 dynamic colors and liquid glass and custom Hyprlock clock styles.
 
 ## Stack
 - **WM:** Niri (scrollable-tiling Wayland compositor)

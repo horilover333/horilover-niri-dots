@@ -6,6 +6,10 @@ Minimalist, pastel-pink **Material 3 Expressive** rice for **Niri** and **Quicks
 
 Attention: there may be bugs!!!
 
+## Wallpapers
+
+https://github.com/horilover333/horilover-wallpapers/tree/main
+
 ## Video
 
 https://github.com/user-attachments/assets/b3ac96b8-54e4-4433-84e0-75d315ee6ab6

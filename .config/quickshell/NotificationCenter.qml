@@ -169,7 +169,7 @@ Scope {
                 anchors { top: true; left: scrScope.onLeftEdge; right: !scrScope.onLeftEdge }
                 margins { top: Math.round(scrScope.modelData.height * 0.38) }
                 implicitHeight: Math.round(scrScope.modelData.height * 0.36)
-                implicitWidth: 5; WlrLayershell.layer: WlrLayer.Overlay; WlrLayershell.namespace: "quickshell-notif-edge"; exclusiveZone: 0
+                implicitWidth: 5; WlrLayershell.layer: WlrLayer.Top; WlrLayershell.namespace: "quickshell-notif-edge"; exclusiveZone: 0
                 HoverHandler { id: edgeHover }
                 Connections { target: edgeHover; function onHoveredChanged() { if (edgeHover.hovered && !ncScope.inOverview) { ncScope.subMenu = ""; StateStore.activeScreen = scrScope.modelData; StateStore.notifCenterOpen = true; radioProbe.running = true } } }
             }
@@ -180,7 +180,7 @@ Scope {
                 anchors { top: true; left: !scrScope.onLeftEdge; right: scrScope.onLeftEdge }
                 margins { top: 50; left: !scrScope.onLeftEdge ? 14 : 0; right: scrScope.onLeftEdge ? 14 : 0 }
                 implicitWidth: 392; implicitHeight: Math.min(540, toastCol.implicitHeight + 20)
-                WlrLayershell.layer: WlrLayer.Overlay; WlrLayershell.namespace: "quickshell-notif-toasts"; exclusiveZone: 0; mask: Region { item: activeToasts.count > 0 ? toastCol : null }
+                WlrLayershell.layer: WlrLayer.Top; WlrLayershell.namespace: "quickshell-notif-toasts"; exclusiveZone: 0; mask: Region { item: (activeToasts.count > 0 && !StateStore.isFullscreen) ? toastCol : null }
                 Column {
                     id: toastCol; width: 376; spacing: 10
                     anchors.left: !scrScope.onLeftEdge ? parent.left : undefined
@@ -256,7 +256,7 @@ Scope {
                 visible: !ncScope.inOverview && drawerCard.opacity > 0.005
                 anchors { top: true; bottom: true; left: scrScope.onLeftEdge; right: !scrScope.onLeftEdge }
                 margins { top: 10; bottom: 10; left: scrScope.onLeftEdge ? 10 : 0; right: !scrScope.onLeftEdge ? 10 : 0 }
-                implicitWidth: 404; WlrLayershell.layer: WlrLayer.Overlay; WlrLayershell.namespace: "quickshell-notif-drawer"; exclusiveZone: 0
+                implicitWidth: 404; WlrLayershell.layer: WlrLayer.Top; WlrLayershell.namespace: "quickshell-notif-drawer"; exclusiveZone: 0
                 HoverHandler { id: panelHover }
                 Timer { interval: 360; running: scrScope.isThisActive && !panelHover.hovered && !edgeHover.hovered; onTriggered: { StateStore.notifCenterOpen = false; ncScope.subMenu = "" } }
                 Rectangle {

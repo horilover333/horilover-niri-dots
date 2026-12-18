@@ -247,10 +247,10 @@ Scope {
             id: ovWin
             required property var modelData
             screen: modelData
-            visible: ovScope.activeMode !== "" && !StateStore.overviewOpen && (ovScope.targetScreenName !== "" ? modelData.name === ovScope.targetScreenName : modelData === Quickshell.screens[0])
+            visible: ovScope.activeMode !== "" && !StateStore.overviewOpen && !StateStore.isFullscreen && (ovScope.targetScreenName !== "" ? modelData.name === ovScope.targetScreenName : modelData === Quickshell.screens[0])
             anchors { top: true; bottom: true; left: true; right: true }
             color: "transparent"
-            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.layer: WlrLayer.Top
             WlrLayershell.namespace: "quickshell-m3-overlays"
             WlrLayershell.keyboardFocus: ovScope.isOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             exclusiveZone: 0

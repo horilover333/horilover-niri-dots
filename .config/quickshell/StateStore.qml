@@ -141,6 +141,7 @@ d['lang']=sys.argv[1]; p.write_text(json.dumps(d,ensure_ascii=False,indent=2))",
     property double lastVolChangeMs: 0
     property bool isMuted: false
     property bool notifCenterOpen: false
+    property bool isFullscreen: false
     property bool settingsRequested: false
     property date now: new Date()
 
@@ -360,7 +361,7 @@ d['lang']=sys.argv[1]; p.write_text(json.dumps(d,ensure_ascii=False,indent=2))",
     Timer {
         interval: 250; running: true; repeat: true
         onTriggered: {
-            store.now = new Date(); if (!powerInfoProc.running) powerInfoProc.running = true; if (!fastVolProc.running) fastVolProc.running = true
+            store.now = new Date(); if (!powerInfoProc.running) powerInfoProc.running = true; if (!fastVolProc.running) fastVolProc.running = true; if (!fsCheckProc.running) fsCheckProc.running = true
             if (store.activePlayer) {
                 if (store.isPlaying) {
                     // handled by mediaPosTimer
@@ -429,6 +430,16 @@ d['lang']=sys.argv[1]; p.write_text(json.dumps(d,ensure_ascii=False,indent=2))",
                 store.isMuted = s.indexOf("MUTED") !== -1
                 var m = s.match(/([0-9.]+)/)
                 if (m) store.volInt = Math.round(parseFloat(m[1]) * 100)
+            }
+        }
+    }
+
+    Process {
+        id: fsCheckProc
+        command: ["python3", "/home/infinityx/.config/quickshell/check_fullscreen.py"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var fs = (text.trim() === "1"); store.isFullscreen = fs; if (fs) { if (store.notifCenterOpen) store.notifCenterOpen = false; Quickshell.execDetached(["sh", "-c", "echo CLOSE_OVERVIEW > /tmp/qs_overlay.cmd"]) }
             }
         }
     }

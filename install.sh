@@ -51,7 +51,7 @@ echo -ne "${MUTED}   |${RESET} ${TEXT}Install required packages via pacman? [Y/n
 read -r install_pkgs
 if [[ ! "$install_pkgs" =~ ^[Nn]$ ]]; then
     info "Installing niri, fuzzel, kitty, hyprlock, wireplumber, pipewire tools..."
-    sudo pacman -S --needed --noconfirm         niri fuzzel kitty hyprlock awww gammastep         wireplumber libpulse playerctl brightnessctl         networkmanager bluez bluez-utils         python python-pillow librsvg rsync
+    sudo pacman -S --needed --noconfirm         niri fuzzel kitty hyprlock awww gammastep         wireplumber libpulse playerctl brightnessctl wl-clipboard cliphist         networkmanager bluez bluez-utils         python python-pillow librsvg rsync
     ok "Core packages installed"
 else
     warn "Core package installation skipped"
@@ -109,6 +109,10 @@ fi
 step 6 "Deploying dotfiles to ~/.config"
 mkdir -p "$HOME/.config" "$HOME/Pictures/wallpapers"
 cp -rf "$REPO_DIR/.config/"* "$HOME/.config/"
+find "$HOME/.config/quickshell" "$HOME/.config/niri" -type f \( -name "*.qml" -o -name "*.py" -o -name "*.sh" -o -name "*.kdl" -o -name "*.json" \) -exec sed -i "s|/home/infinityx|$HOME|g" {} + 2>/dev/null || true
+if [ -d "$REPO_DIR/wallpapers" ]; then
+    cp -rn "$REPO_DIR/wallpapers/"* "$HOME/Pictures/wallpapers/" 2>/dev/null || true
+fi
 ok "Configuration files copied"
 
 # [7/9] Permissions
@@ -161,7 +165,8 @@ step 9 "Initializing Material 3 theme & reloading shell"
 "$HOME/.config/quickshell/update_lock.sh" 2>/dev/null || true
 if pgrep -x niri >/dev/null 2>&1; then
     systemctl --user reset-failed quickshell.service 2>/dev/null || true
-    systemctl --user restart quickshell.service 2>/dev/null || true
+    systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP 2>/dev/null || true
+    systemctl --user restart quickshell.service cliphist.service 2>/dev/null || true
     ok "Quickshell restarted inside active Niri session"
 else
     ok "Theme initialized"

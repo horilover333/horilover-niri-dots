@@ -110,6 +110,7 @@ step 6 "Deploying dotfiles to ~/.config"
 mkdir -p "$HOME/.config" "$HOME/Pictures/wallpapers"
 cp -rf "$REPO_DIR/.config/"* "$HOME/.config/"
 find "$HOME/.config/quickshell" "$HOME/.config/niri" -type f \( -name "*.qml" -o -name "*.py" -o -name "*.sh" -o -name "*.kdl" -o -name "*.json" \) -exec sed -i "s|/home/infinityx|$HOME|g" {} + 2>/dev/null || true
+rm -f "$HOME/.config/quickshell/dnd.state" "$HOME/.config/quickshell/lang.state" "$HOME/.config/quickshell/weather.json" 2>/dev/null || true
 if [ -d "$REPO_DIR/wallpapers" ]; then
     cp -rn "$REPO_DIR/wallpapers/"* "$HOME/Pictures/wallpapers/" 2>/dev/null || true
 fi

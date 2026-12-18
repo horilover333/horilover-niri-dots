@@ -29,13 +29,17 @@ Scope {
         activeMode = mode
         isOpen = true
         if (mode === "wallpapers") {
-            wallScanProc.running = false
-            wallScanProc.running = true
+            if (wallModel.count === 0) {
+                wallScanProc.running = false
+                wallScanProc.running = true
+            } else {
+                curWallProc.running = false
+                curWallProc.running = true
+            }
         } else if (mode === "launcher") {
             reloadApps()
         } else if (mode === "clipboard") {
             Quickshell.execDetached(["sh", "-c", "pgrep -f 'wl-paste.*cliphist' >/dev/null || (wl-paste --type text --watch cliphist store & wl-paste --type image --watch cliphist store &)"])
-            clipList.opacity = 1.0; clipList.scale = 1.0
             clipProc.running = false
             clipProc.running = true
         }
@@ -55,11 +59,10 @@ Scope {
             onStreamFinished: {
                 wallModel.clear()
                 ovScope.currentWallPath = ""
-                var lines = text.split("
-")
+                var lines = text.split(String.fromCharCode(10))
                 for (var i = 0; i < lines.length; i++) {
                     if (!lines[i]) continue
-                    var parts = lines[i].split("	")
+                    var parts = lines[i].split(String.fromCharCode(9))
                     if (parts.length >= 2) {
                         if (parts[0] === "CURRENT") ovScope.currentWallPath = parts[1]
                         else wallModel.append({ "name": parts[0], "path": parts[1] })
@@ -97,6 +100,25 @@ Scope {
         closeOverlay()
     }
 
+    Process {
+        id: curWallProc
+        command: ["python3", "/home/infinityx/.config/quickshell/settings/wp_query.py"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                var cw = text.trim()
+                if (cw !== "") {
+                    ovScope.currentWallPath = cw
+                    for (var j = 0; j < filteredWallModel.count; j++) {
+                        if (filteredWallModel.get(j).path === cw) {
+                            ovScope.selectedIndex = j
+                            break
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     // --- 2. Приложения из .desktop ---
     Process {
         id: appScanProc
@@ -104,11 +126,10 @@ Scope {
         stdout: StdioCollector {
             onStreamFinished: {
                 appModel.clear()
-                var lines = text.split("
-")
+                var lines = text.split(String.fromCharCode(10))
                 for (var i = 0; i < lines.length; i++) {
                     if (!lines[i]) continue
-                    var parts = lines[i].split("	")
+                    var parts = lines[i].split(String.fromCharCode(9))
                     if (parts.length >= 4) appModel.append({ "name": parts[0], "comment": parts[1], "icon": parts[2], "execCmd": parts[3] })
                 }
                 ovScope.filterApps()
@@ -144,21 +165,16 @@ Scope {
     // --- 3. Буфер обмена cliphist ---
     Process {
         id: clipProc
-        command: ["sh", "-c", "cliphist list 2>/dev/null | head -n 60"]
+        command: ["python3", "/home/infinityx/.config/quickshell/scan_clips.py"]
         stdout: StdioCollector {
             onStreamFinished: {
                 clipModel.clear()
-                var lines = text.split("
-")
-                for (var i = 0; i < lines.length; i++) {
-                    if (!lines[i]) continue
-                    var tab = lines[i].indexOf("	")
-                    if (tab !== -1) {
-                        var cid = lines[i].substring(0, tab)
-                        var prev = lines[i].substring(tab + 1).trim()
-                        var isImg = prev.indexOf("[[ binary data") === 0
-                        clipModel.append({ "clipId": cid, "preview": isImg ? StateStore.tr("[Изображение в буфере]", "[Clipboard Image]") : prev, "isImage": isImg })
-                    }
+                var arr = []
+                try { arr = JSON.parse(text) } catch (e) { arr = [] }
+                for (var i = 0; i < arr.length; i++) {
+                    var it = arr[i]
+                    var lbl = it.isImage ? StateStore.tr("[Изображение в буфере]", "[Clipboard Image]") : it.preview
+                    clipModel.append({ "clipId": it.clipId, "preview": lbl, "isImage": it.isImage })
                 }
                 ovScope.filterClips()
             }
@@ -212,6 +228,7 @@ Scope {
                 var parts = raw.split("|")
                 var cmd = parts[0]
                 var scr = parts.length > 1 ? parts[1] : ""
+                if (cmd === "CLOSE_OVERVIEW") { if (ovScope.isOpen) ovScope.closeOverlay(); return }
                 if (cmd === "wallpapers" || cmd === "launcher" || cmd === "clipboard") {
                     if (ovScope.isOpen && ovScope.activeMode === cmd) ovScope.closeOverlay()
                     else {
@@ -222,6 +239,7 @@ Scope {
             }
         }
     }
+    Component.onCompleted: { wallScanProc.running = true; appScanProc.running = true }
     Timer { interval: 60; running: true; repeat: true; onTriggered: cmdPoll.running = true }
     Variants {
         model: Quickshell.screens
@@ -263,7 +281,7 @@ Scope {
                 }
                 ListView {
                     id: wallCarousel; anchors.verticalCenter: parent.verticalCenter; anchors.left: parent.left; anchors.right: parent.right; height: 360
-                    orientation: ListView.Horizontal; spacing: 18; clip: false; model: filteredWallModel; currentIndex: ovScope.selectedIndex
+                    orientation: ListView.Horizontal; spacing: 18; clip: false; cacheBuffer: 4000; model: filteredWallModel; currentIndex: ovScope.selectedIndex
                     preferredHighlightBegin: width / 2 - 220; preferredHighlightEnd: width / 2 + 220; highlightRangeMode: ListView.StrictlyEnforceRange; highlightMoveDuration: 340
                     WheelHandler { onWheel: event => { if (filteredWallModel.count === 0) return; if (event.angleDelta.y > 0 || event.angleDelta.x > 0) ovScope.selectedIndex = (ovScope.selectedIndex - 1 + filteredWallModel.count) % filteredWallModel.count; else ovScope.selectedIndex = (ovScope.selectedIndex + 1) % filteredWallModel.count } }
                     delegate: Item {
@@ -373,7 +391,7 @@ Scope {
                                 NumberAnimation { target: clipList; property: "opacity"; to: 0.0; duration: 190; easing.type: Easing.OutCubic }
                                 NumberAnimation { target: clipList; property: "scale"; to: 0.94; duration: 190; easing.type: Easing.OutCubic }
                             }
-                            ScriptAction { script: { clipModel.clear(); filteredClipModel.clear() } }
+                            ScriptAction { script: { clipModel.clear(); filteredClipModel.clear(); clipList.opacity = 1.0; clipList.scale = 1.0 } }
                         }
 
                         // Плавное пустое состояние
@@ -391,6 +409,7 @@ Scope {
                         ListView {
                             id: clipList
                             anchors.fill: parent
+                            visible: filteredClipModel.count > 0
                             spacing: 6; clip: true
                             model: filteredClipModel
 

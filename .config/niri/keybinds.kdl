@@ -16,15 +16,16 @@ binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
 
     // Suggested binds for running programs: terminal, app launcher, screen locker.
-    Mod+Return hotkey-overlay-title="Open a Terminal: alacritty" { spawn "alacritty"; }
-    Mod+Space hotkey-overlay-title="Run an Application: fuzzel" { spawn "fuzzel"; }
+    Mod+Return hotkey-overlay-title="Open a Terminal: kitty" { spawn "kitty"; }
+    Mod+Space hotkey-overlay-title="App Launcher (Material 3)" { spawn-sh "echo launcher > /tmp/qs_overlay.cmd"; }
 
     // Custom Application Shortcuts
     Mod+C { spawn "code"; }
-    Mod+V { spawn "Vesktop"; }
+    Mod+V hotkey-overlay-title="Clipboard History (Material 3)" { spawn-sh "echo clipboard > /tmp/qs_overlay.cmd"; }
+    Mod+Shift+D { spawn "Vesktop"; }
     Mod+E { spawn "nautilus"; }
     Mod+B { spawn "firefox"; }
-    Mod+Z { spawn "$HOME/.local/bin/zed";}
+    Mod+Z { spawn "/home/infinityx/.local/bin/zed";}
     Alt+Return { spawn "kitty";}
 
 
@@ -221,7 +222,7 @@ binds {
     Mod+Ctrl+R { reset-window-height; }
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
-    Mod+P { spawn "$HOME/.local/bin/powermenu"; }
+    Mod+P { spawn "/home/infinityx/.local/bin/powermenu"; }
     // Expand the focused column to space not taken up by other fully visible columns.
     // Makes the column "fill the rest of the space".
     Mod+Ctrl+F { expand-column-to-available-width; }
@@ -284,6 +285,6 @@ binds {
     // Powers off the monitors. To turn them back on, do any input like
     // moving the mouse or pressing any other key.
     Mod+Shift+P { power-off-monitors; }
-    Mod+Shift+W { spawn "$HOME/.local/bin/wallpaper-picker.sh"; }
+    Mod+Shift+W hotkey-overlay-title="Wallpaper Gallery (Material 3)" { spawn-sh "echo wallpapers > /tmp/qs_overlay.cmd"; }
   }
     // End of keybinds managed by niri-settings.

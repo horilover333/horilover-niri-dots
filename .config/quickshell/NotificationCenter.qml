@@ -180,7 +180,7 @@ Scope {
                 anchors { top: true; left: !scrScope.onLeftEdge; right: scrScope.onLeftEdge }
                 margins { top: 50; left: !scrScope.onLeftEdge ? 14 : 0; right: scrScope.onLeftEdge ? 14 : 0 }
                 implicitWidth: 392; implicitHeight: Math.min(540, toastCol.implicitHeight + 20)
-                WlrLayershell.layer: WlrLayer.Overlay; WlrLayershell.namespace: "quickshell-notif-toasts"; exclusiveZone: 0
+                WlrLayershell.layer: WlrLayer.Overlay; WlrLayershell.namespace: "quickshell-notif-toasts"; exclusiveZone: 0; mask: Region { item: activeToasts.count > 0 ? toastCol : null }
                 Column {
                     id: toastCol; width: 376; spacing: 10
                     anchors.left: !scrScope.onLeftEdge ? parent.left : undefined
@@ -345,8 +345,8 @@ Scope {
                                         anchors.fill: parent; spacing: 8
                                         RowLayout {
                                             Layout.fillWidth: true; spacing: 8
-                                            Rectangle { width: 32; height: 32; radius: 12; color: StateStore.pillActive; Text { anchors.centerIn: parent; text: "\uf060"; color: "#f4f4f5"; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 12 } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ncScope.subMenu = "" } }
-                                            Text { text: ncScope.subMenu === "wifi" ? "Wi-Fi" : (ncScope.subMenu === "bt" ? "Bluetooth" : StateStore.tr("Микшер приложений", "App Volume")); color: "#f4f4f5"; font.pixelSize: 14; font.bold: true; Layout.fillWidth: true }
+                                            Rectangle { visible: ncScope.subMenu !== "audio"; width: 32; height: 32; radius: 12; color: StateStore.pillActive; Text { anchors.centerIn: parent; text: "\uf060"; color: "#f4f4f5"; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 12 } MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: ncScope.subMenu = "" } }
+                                            Text { text: ncScope.subMenu === "wifi" ? "Wi-Fi" : (ncScope.subMenu === "bt" ? "Bluetooth" : StateStore.tr("Звук", "Volume")); color: "#f4f4f5"; font.pixelSize: 14; font.bold: true; Layout.fillWidth: true }
                                             Rectangle {
                                                 width: 32; height: 32; radius: 12; visible: ncScope.subMenu !== "audio" && (ncScope.subMenu === "wifi" ? ncScope.wifiOn : ncScope.btOn)
                                                 color: refMa.containsMouse ? StateStore.accent : StateStore.pillActive; Behavior on color { ColorAnimation { duration: 150 } }

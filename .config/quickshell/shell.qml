@@ -9,6 +9,7 @@ import "./lockscreen"
 ShellRoot {
     LockScreen { id: lockScreen }
     QuickPopups {}
+    M3Overlays {}
     PowerMenu { onLockRequested: lockScreen.locked = true }
     Variants {
         model: Quickshell.screens
@@ -173,14 +174,51 @@ ShellRoot {
                     }
                 }
 
-                Rectangle {
-                    height: 36; width: 48; radius: Math.min(18, StateStore.cardRadius); color: StateStore.surfaceCard; border.width: 1; border.color: StateStore.pillActive
+                                Rectangle {
+                    id: layoutPill
+                    height: 36; width: 48; radius: Math.min(18, StateStore.cardRadius)
+                    color: layoutMa.containsMouse ? StateStore.surfaceHigh : StateStore.surfaceCard
+                    border.width: 1.5; border.color: layoutMa.containsMouse ? StateStore.accent : StateStore.pillActive
+                    scale: layoutMa.pressed ? 0.90 : 1.0
+                    Behavior on color { ColorAnimation { duration: 150 } }
+                    Behavior on scale { NumberAnimation { duration: 180; easing.type: Easing.OutBack } }
+
+                    property string shownLayout: StateStore.currentLayout
+                    property string pendingLayout: StateStore.currentLayout
+                    Connections {
+                        target: StateStore
+                        function onCurrentLayoutChanged() {
+                            if (StateStore.currentLayout !== layoutPill.pendingLayout) {
+                                layoutPill.pendingLayout = StateStore.currentLayout
+                                layoutSwapAnim.restart()
+                            }
+                        }
+                    }
+
+                    SequentialAnimation {
+                        id: layoutSwapAnim
+                        ParallelAnimation {
+                            NumberAnimation { target: layoutPill; property: "scale"; to: 1.16; duration: 120; easing.type: Easing.OutCubic }
+                            ColorAnimation { target: layoutPill.border; property: "color"; to: StateStore.accent; duration: 120 }
+                            NumberAnimation { target: layoutTxt; property: "opacity"; to: 0.0; duration: 110; easing.type: Easing.OutCubic }
+                            NumberAnimation { target: layoutTxt; property: "scale"; to: 0.65; duration: 110; easing.type: Easing.OutCubic }
+                        }
+                        ScriptAction { script: layoutPill.shownLayout = layoutPill.pendingLayout }
+                        ParallelAnimation {
+                            NumberAnimation { target: layoutPill; property: "scale"; to: 1.0; duration: 280; easing.type: Easing.OutBack }
+                            ColorAnimation { target: layoutPill.border; property: "color"; to: StateStore.pillActive; duration: 260 }
+                            NumberAnimation { target: layoutTxt; property: "opacity"; to: 1.0; duration: 190; easing.type: Easing.OutCubic }
+                            NumberAnimation { target: layoutTxt; property: "scale"; to: 1.0; duration: 260; easing.type: Easing.OutBack }
+                        }
+                    }
+
                     Text {
-                        anchors.centerIn: parent; text: StateStore.currentLayout; color: StateStore.accent
+                        id: layoutTxt
+                        anchors.centerIn: parent; text: layoutPill.shownLayout; color: StateStore.accent
                         font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 14; font.bold: true
                     }
                     MouseArea {
-                        anchors.fill: parent; cursorShape: Qt.PointingHandCursor
+                        id: layoutMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                         onClicked: Quickshell.execDetached(["niri", "msg", "action", "switch-layout", "next"])
                     }
                 }
@@ -269,14 +307,6 @@ ShellRoot {
             }
         }
     }
-
-    
-
-
-
-
-
-
 
     NotificationCenter {}
 }

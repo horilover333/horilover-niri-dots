@@ -383,11 +383,12 @@ Rectangle {
                     width: parent.width; spacing: 2
                     property string curTitle: StateStore.trackTitle
                     onCurTitleChanged: trackFadeAnim.restart()
+                    transform: Translate { id: trackSlideTr; y: 0 }
                     SequentialAnimation {
                         id: trackFadeAnim
                         ParallelAnimation {
                             NumberAnimation { target: trackMetaCol; property: "opacity"; from: 0.35; to: 1.0; duration: 240; easing.type: Easing.OutCubic }
-                            NumberAnimation { target: trackMetaCol; property: "y"; from: trackMetaCol.y + 5; to: trackMetaCol.y; duration: 240; easing.type: Easing.OutQuint }
+                            NumberAnimation { target: trackSlideTr; property: "y"; from: 6; to: 0; duration: 240; easing.type: Easing.OutQuint }
                         }
                     }
                     Text { width: parent.width; horizontalAlignment: Text.AlignHCenter; text: StateStore.trackTitle; color: "#f4f4f5"; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 11; font.bold: true; elide: Text.ElideRight }

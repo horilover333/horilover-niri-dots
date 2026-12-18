@@ -135,7 +135,10 @@ d['lang']=sys.argv[1]; p.write_text(json.dumps(d,ensure_ascii=False,indent=2))",
     property int diskPct: 0
 
     property int volInt: 100
-    property string volText: volInt + "%"
+    property real animatedVol: isMuted ? 0 : volInt
+    Behavior on animatedVol { NumberAnimation { duration: 550; easing.type: Easing.OutQuart } }
+    property string volText: Math.round(animatedVol) + "%"
+    property double lastVolChangeMs: 0
     property bool isMuted: false
     property bool notifCenterOpen: false
     property bool settingsRequested: false
@@ -345,19 +348,19 @@ d['lang']=sys.argv[1]; p.write_text(json.dumps(d,ensure_ascii=False,indent=2))",
 
     function setVolume(percent) {
         let v = Math.max(0, Math.min(100, Math.round(percent)))
-        store.volInt = v
+        store.lastVolChangeMs = Date.now(); store.volInt = v; if (v > 0 && store.isMuted) { store.isMuted = false; Quickshell.execDetached(["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "0"]) }
         Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", v + "%"])
     }
     function changeVolume(delta) { setVolume(store.volInt + delta) }
     function toggleMute() {
-        store.isMuted = !store.isMuted
+        store.lastVolChangeMs = Date.now(); store.isMuted = !store.isMuted
         Quickshell.execDetached(["wpctl", "set-mute", "@DEFAULT_AUDIO_SINK@", "toggle"])
     }
 
     Timer {
         interval: 250; running: true; repeat: true
         onTriggered: {
-            store.now = new Date(); if (!powerInfoProc.running) powerInfoProc.running = true
+            store.now = new Date(); if (!powerInfoProc.running) powerInfoProc.running = true; if (!fastVolProc.running) fastVolProc.running = true
             if (store.activePlayer) {
                 if (store.isPlaying) {
                     // handled by mediaPosTimer
@@ -411,6 +414,21 @@ d['lang']=sys.argv[1]; p.write_text(json.dumps(d,ensure_ascii=False,indent=2))",
                     let name = obj.names[obj.current_idx] || "EN"
                     store.currentLayout = name.toLowerCase().includes("ru") ? "RU" : "EN"
                 } catch (e) {}
+            }
+        }
+    }
+
+    Process {
+        id: fastVolProc
+        command: ["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                if (Date.now() - store.lastVolChangeMs < 450) return
+                var s = text.trim()
+                if (!s) return
+                store.isMuted = s.indexOf("MUTED") !== -1
+                var m = s.match(/([0-9.]+)/)
+                if (m) store.volInt = Math.round(parseFloat(m[1]) * 100)
             }
         }
     }

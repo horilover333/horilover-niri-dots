@@ -29,7 +29,7 @@ input {
   // Omitting settings disables them, or leaves them at their default values.
   // All commented-out settings here are examples, not defaults.
   touchpad {
-    // off
+    off
     tap
     // dwt
     // dwtp
@@ -43,7 +43,7 @@ input {
   }
 
   mouse {
-    // off
+    off
     // natural-scroll
     accel-speed 0.1
     // accel-profile "flat"
@@ -51,7 +51,7 @@ input {
   }
 
   trackpoint {
-    // off
+    off
     // natural-scroll
     // accel-speed 0.2
     // accel-profile "flat"
@@ -62,12 +62,12 @@ input {
   }
 
   // Uncomment this to make the mouse warp to the center of newly focused windows.
-  // warp-mouse-to-focus
+  // 
 
   // Focus windows and outputs automatically when moving the mouse into them.
   // Setting max-scroll-amount="0%" makes it work only on windows already fully on screen.
   // focus-follows-mouse max-scroll-amount="0%"
-  focus-follows-mouse
+  focus-follows-mouse max-scroll-amount="0%"
 }
 
 // You can configure outputs by their name, which you can find
@@ -78,7 +78,7 @@ input {
 // Remember to uncomment the node by removing "/-"!
 /-output "eDP-1" {
   // Uncomment this line to disable this output.
-  // off
+  off
 
   // Resolution and, optionally, refresh rate of the output.
   // The format is "<width>x<height>" or "<width>x<height>@<refresh rate>".
@@ -128,8 +128,8 @@ layout {
 
     focus-ring {
         width 2
-        active-color "#ffb4ab"
-        inactive-color "#ffb4ab"
+        active-color "#d0bcff"
+        inactive-color "#d0bcff"
     }
 
     border {
@@ -157,8 +157,6 @@ environment {
 // which may be more convenient to use.
 // See the binds section below for more spawn examples.
 
-// This line starts waybar, a commonly used bar for Wayland compositors.
-//spawn-at-startup "waybar"
 //spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "~/.config/niri/autostart.sh"
 // // spawn-at-startup "nm-applet"
@@ -201,7 +199,7 @@ screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
 // https://yalter.github.io/niri/Configuration:-Animations
 animations {
   // Uncomment to turn off all animations.
-  // off
+  off
 
   // Slow down all animations by this factor. Values below 1 speed them up instead.
   slowdown 1.4
@@ -227,22 +225,13 @@ output "HDMI-A-1" {
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
-binds {
-    Mod+D { spawn "touch" "/tmp/qs-launcher"; }
-    Mod+L { spawn "$HOME/.config/hypr/lock.sh"; }
-    Mod+V { spawn "sh" "-c" "cliphist list | fuzzel --dmenu --placeholder='Буфер обмена...' | cliphist decode | wl-copy"; }
-
-    Mod+Return { spawn "kitty"; }
-    // остальные ваши бинды
-}
 layer-rule {
-    match namespace="^waybar$"
     shadow {
         off
     }
 }
-spawn-at-startup "waybar"
-spawn-at-startup "sh" "-c" "~/.config/quickshell/set_theme.sh init"
+
+//  spawn-at-startup "sh" "-c" "~/.config/quickshell/set_theme.sh init"
 // spawn-at-startup "mako"
 
 window-rule {
@@ -251,11 +240,23 @@ window-rule {
 }
 
 spawn-at-startup "steam"
-// spawn-at-startup "awww-daemon"
+ spawn-at-startup "awww-daemon"
 
-workspace "1"
-workspace "2"
-workspace "3"
-workspace "4"
-workspace "5"
 
+
+
+
+
+spawn-at-startup "systemctl" "--user" "import-environment" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP"
+spawn-at-startup "qs"
+
+workspace "m1" { open-on-output "DP-2"; }
+workspace "m2" { open-on-output "DP-2"; }
+workspace "m3" { open-on-output "DP-2"; }
+workspace "m4" { open-on-output "DP-2"; }
+workspace "s1" { open-on-output "HDMI-A-1"; }
+workspace "s2" { open-on-output "HDMI-A-1"; }
+workspace "s3" { open-on-output "HDMI-A-1"; }
+workspace "s4" { open-on-output "HDMI-A-1"; }
+
+spawn-at-startup "~/.config/niri/config.kdl"

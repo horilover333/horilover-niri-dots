@@ -82,7 +82,7 @@ PanelWindow {
             RowLayout {
                 Text { text: StateStore.tr("Звук PipeWire", "PipeWire Audio"); color: "#f3e5e8"; font.pixelSize: 15; font.bold: true }
                 Item { Layout.fillWidth: true }
-                Text { text: StateStore.volInt + "%"; color: StateStore.accent; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 14; font.bold: true }
+                Text { text: StateStore.volText; color: StateStore.isMuted ? "#a1a1aa" : StateStore.accent; Behavior on color { ColorAnimation { duration: 180 } } font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 14; font.bold: true }
                 Rectangle {
                     width: 26; height: 26; radius: 13
                     color: qpWin.audioMixerOpen ? StateStore.accent : (mixArrMa.containsMouse ? Qt.lighter(StateStore.pillActive, 1.2) : StateStore.pillActive)
@@ -107,23 +107,23 @@ PanelWindow {
             Rectangle {
                 Layout.fillWidth: true; height: 34; radius: 17; color: StateStore.surfaceHigh; clip: true
                 Rectangle {
-                    height: parent.height; radius: 17; color: StateStore.isMuted ? StateStore.pillActive : StateStore.accent
-                    width: Math.max(24, parent.width * Math.min(1.0, StateStore.volInt / 100.0))
-                    Behavior on width { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                    height: parent.height; radius: 17; color: StateStore.isMuted ? Qt.rgba(0.5, 0.5, 0.55, 0.22) : StateStore.accent; Behavior on color { ColorAnimation { duration: 200 } }
+                    width: StateStore.isMuted ? 0 : Math.max(24, parent.width * Math.min(1.0, StateStore.volInt / 100.0))
+                    Behavior on width { NumberAnimation { duration: 550; easing.type: Easing.OutQuart } }
                 }
                 Text { anchors.left: parent.left; anchors.leftMargin: 14; anchors.verticalCenter: parent.verticalCenter; text: StateStore.isMuted ? "\uf6a9" : "\uf028"; color: StateStore.fgOnAccent; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 14 }
                 MouseArea {
                     anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                     function setVol(mx) {
                         const pct = Math.max(0, Math.min(100, Math.round((mx / width) * 100)))
-                        StateStore.volInt = pct
+                        StateStore.setVolume(pct)
                         Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", (pct / 100.0).toFixed(2)])
                     }
                     onClicked: mouse => setVol(mouse.x)
                     onPositionChanged: mouse => { if (pressed) setVol(mouse.x) }
                     onWheel: wheel => {
                         const next = Math.max(0, Math.min(100, StateStore.volInt + (wheel.angleDelta.y > 0 ? 5 : -5)))
-                        StateStore.volInt = next
+                        StateStore.setVolume(pct)
                         Quickshell.execDetached(["wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", (next / 100.0).toFixed(2)])
                     }
                 }

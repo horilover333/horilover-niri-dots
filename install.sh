@@ -137,7 +137,21 @@ EOF
 systemctl --user daemon-reload
 systemctl --user mask --now mako.service 2>/dev/null || true
 pkill -x mako 2>/dev/null || true
-systemctl --user enable quickshell.service >/dev/null 2>&1 || true
+cat > "$HOME/.config/systemd/user/cliphist.service" << "EOF"
+[Unit]
+Description=Cliphist Wayland Watcher
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/wl-paste --watch /usr/bin/cliphist store
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=default.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable quickshell.service cliphist.service >/dev/null 2>&1 || true
 sudo systemctl enable --now bluetooth.service >/dev/null 2>&1 || true
 ok "quickshell.service enabled, stock mako masked"
 

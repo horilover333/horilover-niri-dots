@@ -22,3 +22,6 @@ else
 fi
 
 /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1 &
+
+sleep 0.3
+mako >/dev/null 2>&1 &

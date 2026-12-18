@@ -1,0 +1,11 @@
+singleton StateStore 1.0 StateStore.qml
+DashboardCard 1.0 DashboardCard.qml
+DashboardPopup 1.0 DashboardPopup.qml
+MediaTab 1.0 MediaTab.qml
+PerformanceTab 1.0 PerformanceTab.qml
+PowerMenu 1.0 PowerMenu.qml
+QuickPopups 1.0 QuickPopups.qml
+TrayPill 1.0 TrayPill.qml
+WeatherApiOverlay 1.0 WeatherApiOverlay.qml
+WorkspacesTab 1.0 WorkspacesTab.qml
+NotificationCenter 1.0 NotificationCenter.qml

@@ -1,0 +1,6 @@
+dnd.state
+lang.state
+weather.json
+*.bak
+__pycache__/
+*.pyc

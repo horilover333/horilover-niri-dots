@@ -1,0 +1,16 @@
+{
+  "schemeName": "Sakura Pink",
+  "accent": "#ff9eb5",
+  "pillActive": "#593942",
+  "fgPillActive": "#ffd9e1",
+  "cornerRadius": 20,
+  "outerGaps": 14,
+  "barHeight": 36,
+  "fontScale": 1.0,
+  "lockLayout": 1,
+  "clockStyle": 0,
+  "darkTheme": true,
+  "lang": "en",
+  "themedIcons": false,
+  "lockWallMode": 1
+}

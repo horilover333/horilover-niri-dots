@@ -96,7 +96,7 @@ paru -S --needed quickshell-git
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com
+   git clone https://github.com/horilover333/horilover-niri-dots
    cd horilover-niri-dots
    ```
 

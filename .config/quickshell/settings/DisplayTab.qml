@@ -151,7 +151,7 @@ ColumnLayout {
             RowLayout {
                 Layout.fillWidth: true
                 Text { text: StateStore.tr("Расположение дисплеев (перетащи мышью)", "Display Arrangement (Drag to Move)"); color: win.fgMain; font.pixelSize: 13; font.bold: true; Layout.fillWidth: true }
-                Rectangle {
+                Rectangle { visible: false;
                     height: 26; width: refTxt.implicitWidth + 18; radius: 13
                     color: refMouse.containsMouse ? win.pillActive : win.surfaceHigh
                     Behavior on color { ColorAnimation { duration: 150 } }
@@ -442,7 +442,7 @@ ColumnLayout {
             ColumnLayout {
                 anchors.fill: parent; anchors.margins: 14; spacing: 6
                 RowLayout {
-                    Text { text: "\uf186  Ночной свет"; color: win.fgMain; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 12; font.bold: true; Layout.fillWidth: true }
+                    Text { text: "\uf186  " + StateStore.tr("Ночной свет", "Night Light"); color: win.fgMain; font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 12; font.bold: true; Layout.fillWidth: true }
                     Text { text: dispTab.nightTemp === 6500 ? StateStore.tr("Выкл", "Off") : (dispTab.nightTemp + "K"); color: win.accent; font.pixelSize: 11; font.bold: true }
                 }
                 RowLayout {

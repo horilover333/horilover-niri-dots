@@ -8,9 +8,9 @@
   "barHeight": 36,
   "fontScale": 1.0,
   "lockLayout": 1,
-  "clockStyle": 0,
+  "clockStyle": 2,
   "darkTheme": true,
   "lang": "en",
   "themedIcons": false,
-  "lockWallMode": 1
+  "lockWallMode": 3
 }

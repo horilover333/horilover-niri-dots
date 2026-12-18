@@ -2,6 +2,8 @@
 
 Minimalist, pastel-pink **Material 3 Expressive** rice for **Niri** and **Quickshell** on Arch / CachyOS.
 
+Attention: there may be bugs!!!
+
 ## Screenshots
 
 <img width="2559" height="60" alt="Screenshot from 2026-12-18 22-18-35" src="https://github.com/user-attachments/assets/52565a53-c9ae-4a86-b389-e5a7289c3921" />

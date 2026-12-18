@@ -1,36 +1,166 @@
 #!/usr/bin/env bash
-set -e
+set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BACKUP_DIR="$HOME/.config_backup_$(date +%Y%m%d_%H%M%S)"
 
-echo ""
-echo "  HoriLover rice v1.0 (CachyOS + Niri)"
-echo "  ----------------------------------"
-echo ""
+PINK="[38;2;245;169;184m"
+LAV="[38;2;216;180;248m"
+TEXT="[38;2;244;244;245m"
+MUTED="[38;2;161;161;170m"
+GREEN="[38;2;166;227;161m"
+YELLOW="[38;2;249;226;175m"
+BOLD="[1m"
+RESET="[0m"
 
-read -rp ":: Install required packages via pacman? [y/N]: " install_pkgs
-if [[ "$install_pkgs" =~ ^[Yy]$ ]]; then
-    sudo pacman -S --needed --noconfirm         niri waybar fuzzel kitty mako hyprlock         awww wireplumber playerctl brightnessctl bluez bluez-utils         python-pillow librsvg ttf-nunito ttf-comfortaa ttf-firacode-nerd
+step() { echo -e "
+${PINK}${BOLD}  [$1/9]${RESET} ${TEXT}${BOLD}$2${RESET}"; }
+info() { echo -e "${MUTED}   |${RESET} ${TEXT}$1${RESET}"; }
+ok()   { echo -e "${MUTED}   +--${RESET} ${GREEN}[OK]${RESET} ${TEXT}$1${RESET}"; }
+warn() { echo -e "${MUTED}   +--${RESET} ${YELLOW}[SKIP]${RESET} ${MUTED}$1${RESET}"; }
+
+clear
+echo -e "${PINK}${BOLD}"
+cat << "EOF"
+  +-------------------------------------------------------------------------+
+
+  |                                                                         |
+  |   _                _ _                                 _      _         |
+  |  | |__   ___  _ __(_) | _____   _____ _ __       _ __ (_)_ __(_)        |
+  |  | '_ \ / _ \| '__| | |/ _ \ \ / / _ \ '__|____| '_ \| | '__| |        |
+  |  | | | | (_) | |  | | | (_) \ V /  __/ |  |_____| | | | | |  | |        |
+  |  |_| |_|\___/|_|  |_|_|\___/ \_/ \___|_|        |_| |_|_|_|  |_|        |
+  |                                                                         |
+  |                       horilover-niri-dots  //  v1.1                     |
+  |                                                                         |
+  +-------------------------------------------------------------------------+
+EOF
+echo -e "${RESET}"
+
+# [1/9] Environment check
+step 1 "Checking system environment"
+if [[ $EUID -eq 0 ]]; then
+    echo -e "${YELLOW}   Do not run this script as root. Run as your regular user.${RESET}"
+    exit 1
+fi
+info "User: $USER | Target: $HOME/.config"
+ok "Environment ready"
+
+# [2/9] Core packages
+step 2 "Core packages & Wayland utilities"
+echo -ne "${MUTED}   |${RESET} ${TEXT}Install required packages via pacman? [Y/n]: ${RESET}"
+read -r install_pkgs
+if [[ ! "$install_pkgs" =~ ^[Nn]$ ]]; then
+    info "Installing niri, fuzzel, kitty, hyprlock, wireplumber, pipewire tools..."
+    sudo pacman -S --needed --noconfirm         niri fuzzel kitty hyprlock awww gammastep         wireplumber libpulse playerctl brightnessctl         networkmanager bluez bluez-utils         python python-pillow librsvg rsync
+    ok "Core packages installed"
+else
+    warn "Core package installation skipped"
 fi
 
-echo ":: Backing up existing configs to $BACKUP_DIR..."
+# [3/9] Fonts
+step 3 "Nerd Fonts & UI typefaces"
+if [[ ! "$install_pkgs" =~ ^[Nn]$ ]]; then
+    info "Installing JetBrainsMono Nerd, FiraCode Nerd, Nunito, Comfortaa..."
+    sudo pacman -S --needed --noconfirm         ttf-jetbrains-mono-nerd ttf-firacode-nerd ttf-nunito ttf-comfortaa
+    fc-cache -f >/dev/null 2>&1 || true
+    ok "Fonts installed and font cache updated"
+else
+    warn "Font installation skipped"
+fi
+
+# [4/9] Quickshell from AUR
+step 4 "Quickshell compositor shell (AUR)"
+if command -v qs >/dev/null 2>&1; then
+    ok "Quickshell is already installed ($(qs --version 2>/dev/null || echo detected))"
+elif [[ ! "$install_pkgs" =~ ^[Nn]$ ]]; then
+    if command -v paru >/dev/null 2>&1; then
+        info "Installing quickshell-git via paru..."
+        paru -S --needed --noconfirm quickshell-git
+        ok "Quickshell installed via paru"
+    elif command -v yay >/dev/null 2>&1; then
+        info "Installing quickshell-git via yay..."
+        yay -S --needed --noconfirm quickshell-git
+        ok "Quickshell installed via yay"
+    else
+        warn "Neither paru nor yay found. Install quickshell-git manually from AUR."
+    fi
+else
+    warn "Quickshell installation skipped"
+fi
+
+# [5/9] Backup existing configuration
+step 5 "Backing up existing configuration"
 mkdir -p "$BACKUP_DIR"
+backed_up=0
 for cfg in quickshell waybar niri fuzzel hypr kitty mako; do
     if [ -d "$HOME/.config/$cfg" ]; then
         cp -r "$HOME/.config/$cfg" "$BACKUP_DIR/"
+        backed_up=$((backed_up + 1))
     fi
 done
+if [ "$backed_up" -gt 0 ]; then
+    ok "Backed up $backed_up directories to $BACKUP_DIR"
+else
+    rmdir "$BACKUP_DIR" 2>/dev/null || true
+    ok "No existing configs found, clean install"
+fi
 
-echo ":: Copying dotfiles..."
+# [6/9] Deploying dotfiles
+step 6 "Deploying dotfiles to ~/.config"
 mkdir -p "$HOME/.config" "$HOME/Pictures/wallpapers"
-cp -r "$REPO_DIR/.config/"* "$HOME/.config/"
-chmod +x "$HOME/.config/quickshell/"*.sh "$HOME/.config/quickshell/"*.py 2>/dev/null || true
-chmod +x "$HOME/.config/niri/autostart.sh" 2>/dev/null || true
+cp -rf "$REPO_DIR/.config/"* "$HOME/.config/"
+ok "Configuration files copied"
 
-echo ":: Initializing theme..."
+# [7/9] Permissions
+step 7 "Setting executable permissions on helper scripts"
+find "$HOME/.config/quickshell" -type f \( -name "*.sh" -o -name "*.py" \) -exec chmod +x {} + 2>/dev/null || true
+chmod +x "$HOME/.config/niri/autostart.sh" 2>/dev/null || true
+ok "Permissions updated"
+
+# [8/9] Systemd services
+step 8 "Configuring systemd user units & audio/bluetooth services"
+mkdir -p "$HOME/.config/systemd/user"
+cat > "$HOME/.config/systemd/user/quickshell.service" << "EOF"
+[Unit]
+Description=Quickshell Persistent Bar & Notification Center
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/qs -p %h/.config/quickshell
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=default.target
+EOF
+
+systemctl --user daemon-reload
+systemctl --user mask --now mako.service 2>/dev/null || true
+pkill -x mako 2>/dev/null || true
+systemctl --user enable quickshell.service >/dev/null 2>&1 || true
+sudo systemctl enable --now bluetooth.service >/dev/null 2>&1 || true
+ok "quickshell.service enabled, stock mako masked"
+
+# [9/9] Theme initialization & launch
+step 9 "Initializing Material 3 theme & reloading shell"
 "$HOME/.config/quickshell/set_theme.sh" m3 2>/dev/null || true
 "$HOME/.config/quickshell/update_lock.sh" 2>/dev/null || true
+if pgrep -x niri >/dev/null 2>&1; then
+    systemctl --user reset-failed quickshell.service 2>/dev/null || true
+    systemctl --user restart quickshell.service 2>/dev/null || true
+    ok "Quickshell restarted inside active Niri session"
+else
+    ok "Theme initialized"
+fi
 
-echo ""
-echo "Done! Log out and select Niri in your display manager (or reload Niri)."
+echo -e "
+${LAV}${BOLD}"
+cat << "EOF"
+  +-------------------------------------------------------------------------+
+
+  |  Installation complete.                                                 |
+  |  Log out and select Niri in your display manager (or reload Niri).      |
+  +-------------------------------------------------------------------------+
+EOF
+echo -e "${RESET}"

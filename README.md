@@ -39,6 +39,53 @@ https://github.com/user-attachments/assets/b3ac96b8-54e4-4433-84e0-75d315ee6ab6
 | `Super + Shift + F` | Toggle fullscreen |
 | `Super + Shift + E` | Exit Niri session |
 
+## Required Packages
+
+### Official Arch / CachyOS Repositories (`pacman`)
+
+* **Compositor, Terminal & Core Utilities:**
+  * `niri` — Scrollable-tiling Wayland compositor
+  * `kitty` — Default terminal emulator
+  * `fuzzel` — Fallback application launcher
+  * `hyprlock` — Wayland screen locker
+  * `awww` — Animated wallpaper daemon
+  * `gammastep` — Night Light color temperature controller
+* **Audio, Media & Display Control:**
+  * `wireplumber` — PipeWire session & policy manager
+  * `libpulse` — PulseAudio compatibility library for audio mixers
+  * `playerctl` — MPRIS media player controller & metadata fetcher
+  * `brightnessctl` — Backlight brightness controller
+* **Clipboard Management:**
+  * `wl-clipboard` — Wayland clipboard utilities (`wl-copy`, `wl-paste`)
+  * `cliphist` — Clipboard history manager for the `Super + V` overlay
+* **Networking & Bluetooth:**
+  * `networkmanager` — Wi-Fi and wired network manager
+  * `bluez` & `bluez-utils` — Bluetooth protocol stack and CLI tools
+* **Scripts & Graphics Processing:**
+  * `python` — Backend helper scripts (weather, wallpaper scanner, clipboard, OTA)
+  * `python-pillow` — Image processing library (avatars & thumbnails)
+  * `librsvg` — SVG icon rendering library
+  * `rsync` — Configuration file synchronization
+* **Fonts:**
+  * `ttf-jetbrains-mono-nerd` — Primary monospace font & UI Nerd Font icons
+  * `ttf-firacode-nerd` — Secondary monospace font & glyphs
+  * `ttf-nunito` & `ttf-comfortaa` — UI and lockscreen clock preset typefaces
+
+### AUR (`paru` / `yay`)
+
+* `quickshell-git` — Core desktop shell framework (top bar, notification center, launcher, wallpaper carousel, clipboard manager & lockscreen)
+
+### Quick Manual Install
+
+```bash
+sudo pacman -S --needed niri kitty fuzzel hyprlock awww gammastep \
+  wireplumber libpulse playerctl brightnessctl wl-clipboard cliphist \
+  networkmanager bluez bluez-utils python python-pillow librsvg rsync \
+  ttf-jetbrains-mono-nerd ttf-firacode-nerd ttf-nunito ttf-comfortaa
+
+paru -S --needed quickshell-git
+```
+
 ## Installation Guide
 
 ### Automatic Install (Recommended — Arch / CachyOS)

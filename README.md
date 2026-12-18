@@ -1,3 +1,5 @@
+
+
 # horilover-niri-dots | v1.0.11 | vibecode project
 
 Minimalist, pastel-pink **Material 3 Expressive** rice for **Niri** and **Quickshell** on Arch / CachyOS.

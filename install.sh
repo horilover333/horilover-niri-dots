@@ -156,10 +156,11 @@ fi
 echo -e "
 ${LAV}${BOLD}"
 cat << "EOF"
-  +-------------------------------------------------------------------------+
-
-  |  Installation complete.                                                 |
-  |  Log out and select Niri in your display manager (or reload Niri).      |
-  +-------------------------------------------------------------------------+
+  ╔═════════════════════════════════════════════════════════════════════╗
+  ║                                                                     ║
+  ║  Installation complete.                                             ║
+  ║  Log out and select Niri in your display manager (or reload Niri).  ║
+  ║                                                                     ║
+  ╚═════════════════════════════════════════════════════════════════════╝
 EOF
 echo -e "${RESET}"

@@ -62,7 +62,7 @@ try:
 
     emit(82, "Обновление файлов .config (личные настройки сохранены)...")
     keep = {}
-    for fname in ("avatar.png", "settings.json", "weather.json"):
+    for fname in ("avatar.png", "settings.json", "weather.json", "dnd.state", "lang.state"):
         fp = QS / fname
         if fp.exists():
             keep[fname] = fp.read_bytes()
@@ -75,6 +75,22 @@ try:
                 shutil.copytree(item, dst, dirs_exist_ok=True)
             else:
                 shutil.copy2(item, dst)
+
+    for folder in (QS, CFG / "niri"):
+        if folder.exists():
+            for fp in folder.rglob("*"):
+                if fp.is_file() and fp.suffix in (".qml", ".py", ".sh", ".kdl", ".json"):
+                    try:
+                        txt = fp.read_text(encoding="utf-8")
+                        if "/home/infinityx" in txt:
+                            fp.write_text(txt.replace("/home/infinityx", str(HOME)), encoding="utf-8")
+                    except Exception:
+                        pass
+                if fp.is_file() and fp.suffix in (".py", ".sh"):
+                    try:
+                        fp.chmod(0o755)
+                    except Exception:
+                        pass
 
     for fname, raw in keep.items():
         (QS / fname).write_bytes(raw)

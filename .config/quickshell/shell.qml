@@ -17,13 +17,13 @@ ShellRoot {
             id: dockWin
             required property var modelData
             screen: modelData
-            visible: !StateStore.inOverview && !StateStore.inFullscreen
+            visible: !StateStore.isFullscreen && !StateStore.inOverview && !StateStore.inFullscreen
             anchors { bottom: true; left: true }
             readonly property bool dockExpanded: dockWin.hovered || dockCard.opacity > 0.01
             margins { bottom: dockExpanded ? 10 : 0; left: 14 }
             implicitWidth: dockExpanded ? 310 : 90; implicitHeight: dockExpanded ? 112 : 4
             color: "transparent"
-            WlrLayershell.layer: WlrLayer.Overlay
+            WlrLayershell.layer: WlrLayer.Top
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
             property bool rawHover: triggerArea.containsMouse || cardArea.hovered

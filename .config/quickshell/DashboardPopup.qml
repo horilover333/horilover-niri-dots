@@ -15,7 +15,7 @@ PanelWindow {
     Timer { id: graceTimer; interval: 300 }
 
     exclusionMode: ExclusionMode.Ignore
-    WlrLayershell.layer: cardItem.apiOpen ? WlrLayer.Overlay : WlrLayer.Top
+    WlrLayershell.layer: cardItem.apiOpen ? WlrLayer.Top : WlrLayer.Top
     WlrLayershell.keyboardFocus: cardItem.apiOpen ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     anchors { top: true; left: true; right: true }
     margins.top: 44

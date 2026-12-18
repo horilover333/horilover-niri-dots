@@ -8,7 +8,7 @@ PanelWindow {
     id: qpWin
     screen: StateStore.activeScreen ? StateStore.activeScreen : Quickshell.screens[0]
     visible: StateStore.activeQuickPopup !== "" || qpWin.closingAnim
-    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.keyboardFocus: StateStore.activeQuickPopup !== "" ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     anchors { top: true; bottom: true; left: true; right: true }
     color: "transparent"

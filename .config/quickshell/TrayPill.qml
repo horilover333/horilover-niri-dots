@@ -61,7 +61,7 @@ Rectangle {
         id: menuOverlay
         screen: trayPill.parentWindow.screen
         visible: trayPill.menuOpen || menuCloseTimer.running
-        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.layer: WlrLayer.Top
         WlrLayershell.keyboardFocus: trayPill.menuOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
         anchors { top: true; bottom: true; left: true; right: true }
         color: "transparent"

@@ -300,6 +300,7 @@ PanelWindow {
 
     Process {
         running: true
+        id: hwProbe
         command: ["python3", Quickshell.env("HOME") + "/.config/quickshell/settings/hw_probe.py"]
         stdout: StdioCollector {
             onStreamFinished: {
@@ -312,6 +313,14 @@ PanelWindow {
                 } catch (e) {}
             }
         }
+    }
+
+    Timer {
+        interval: 10000
+        running: settingsWin.visible
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: { hwProbe.running = false; hwProbe.running = true }
     }
 
     Process {

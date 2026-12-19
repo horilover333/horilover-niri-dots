@@ -99,7 +99,7 @@ Item {
                         RowLayout {
                             Layout.alignment: Qt.AlignHCenter; spacing: 14
                             Text { text: "\uf0c2"; color: (root ? root.accent : "#ff9eb5"); font.family: "JetBrainsMono Nerd Font"; font.pixelSize: 34 }
-                            ColumnLayout { spacing: 2; Text { text: StateStore.weatherTemp + "  " + StateStore.weatherDesc; color: "#f3e5e8"; font.pixelSize: 14; font.bold: true } Text { text: StateStore.tr("Стерлитамак • ", "Sterlitamak • ") + (root ? root.distroName : "CachyOS"); color: "#bfa9ae"; font.pixelSize: 11 } }
+                            ColumnLayout { spacing: 2; Text { text: StateStore.weatherTemp + "  " + StateStore.weatherDesc; color: "#f3e5e8"; font.pixelSize: 14; font.bold: true } Text { text: (StateStore.weatherCity ? StateStore.weatherCity + " • " : "") + (root ? root.distroName : "CachyOS"); color: "#bfa9ae"; font.pixelSize: 11 } }
                         }
                     }
                 }
